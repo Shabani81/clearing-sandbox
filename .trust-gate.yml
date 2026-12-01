@@ -10,15 +10,15 @@ allowed_commands:
   - -B
   - tests/check_dependency.py
 contract:
-  id: sandbox-upgrade-1
-  title: Upgrade dispatch to 1.1 (sandbox)
+  id: sandbox-upgrade-2
+  title: Upgrade dispatch to 1.1 (auto-verify demo)
   buyer: shabani
   provider:
     id: dependency-agent
     kind: agent
   price_minor: 40000
   currency: USD
-  deadline_utc: '2026-12-15T23:06:20.000000Z'
+  deadline_utc: '2026-12-15T23:33:49.000000Z'
   acceptance:
     required_checks:
     - dependency-version
