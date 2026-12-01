@@ -1,0 +1,33 @@
+authorized_paths:
+- pyproject.toml
+forbidden_paths:
+- tests/**
+- .trust-gate*
+allowed_commands:
+- &id001
+  - python
+  - -I
+  - -B
+  - tests/check_dependency.py
+contract:
+  id: sandbox-upgrade-1
+  title: Upgrade dispatch to 1.1 (sandbox)
+  buyer: shabani
+  provider:
+    id: dependency-agent
+    kind: agent
+  price_minor: 40000
+  currency: USD
+  deadline_utc: '2026-12-15T23:06:20.000000Z'
+  acceptance:
+    required_checks:
+    - dependency-version
+    max_files_changed: 1
+    test_commands:
+    - *id001
+required_checks:
+- id: dependency-version
+  kind: toml-value
+  path: pyproject.toml
+  toml_key: tool.dispatch.version
+  expected: '1.1'
